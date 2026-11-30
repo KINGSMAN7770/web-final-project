@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Космос — путешествие за пределы Земли</title>
+  <meta name="description" content="Сайт о космосе: Солнечная система, история освоения космоса, интересные факты и викторина.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">
+        <span class="logo__icon"></span>
+        КОСМОС
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#system" class="nav__link">Солнечная система</a>
+        <a href="#facts" class="nav__link">Факты</a>
+        <a href="#history" class="nav__link">История</a>
+        <a href="#quiz" class="nav__link">Викторина</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный экран -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__subtitle reveal">Путешествие за пределы Земли</p>
+        <h1 class="hero__title reveal">Вселенная<br><span class="gradient-text">ждёт тебя</span></h1>
+        <p class="hero__text reveal">
+          Узнай о планетах Солнечной системы, великих космических миссиях
+          и удивительных фактах о Вселенной, в которой мы живём.
+        </p>
+        <div class="hero__buttons reveal">
+          <a href="#system" class="btn btn--primary">Начать путешествие</a>
+          <a href="#quiz" class="btn btn--ghost">Пройти викторину</a>
+        </div>
+      </div>
+      <div class="hero__planet" aria-hidden="true">
+        <div class="hero__planet-ring"></div>
+      </div>
+      <a href="#system" class="scroll-down" aria-label="Прокрутить вниз"><span></span></a>
+    </section>
+
+    <!-- Солнечная система -->
+    <section class="section" id="system">
+      <div class="container">
+        <h2 class="section__title reveal">Солнечная система</h2>
+        <p class="section__text reveal">Нажми на планету, чтобы узнать о ней больше</p>
+
+        <div class="orbits reveal" id="orbits">
+          <div class="sun" data-planet="sun" title="Солнце"></div>
+          <!-- орбиты создаются в JS -->
+        </div>
+
+        <div class="planets-grid" id="planetsGrid">
+          <!-- карточки создаются в JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Факты -->
+    <section class="section section--dark" id="facts">
+      <div class="container">
+        <h2 class="section__title reveal">Космос в цифрах</h2>
+        <p class="section__text reveal">Масштабы Вселенной сложно представить</p>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <div class="stat__number" data-target="13800">0</div>
+            <div class="stat__label">млн лет — возраст Вселенной</div>
+          </div>
+          <div class="stat reveal">
+            <div class="stat__number" data-target="299792">0</div>
+            <div class="stat__label">км/с — скорость света</div>
+          </div>
+          <div class="stat reveal">
+            <div class="stat__number" data-target="200">0</div>
+            <div class="stat__label">млрд звёзд в Млечном Пути (минимум)</div>
+          </div>
+          <div class="stat reveal">
+            <div class="stat__number" data-target="8">0</div>
+            <div class="stat__label">минут летит свет от Солнца до Земли</div>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <article class="fact reveal">
+            <div class="fact__icon">🌑</div>
+            <h3 class="fact__title">Следы навсегда</h3>
+            <p>На Луне нет ветра и воды, поэтому следы астронавтов «Аполлона» сохранятся там миллионы лет.</p>
+          </article>
+          <article class="fact reveal">
+            <div class="fact__icon">🪐</div>
+            <h3 class="fact__title">Сатурн бы поплыл</h3>
+            <p>Средняя плотность Сатурна меньше плотности воды. В гигантском океане он держался бы на поверхности.</p>
+          </article>
+          <article class="fact reveal">
+            <div class="fact__icon">☀️</div>
+            <h3 class="fact__title">День длиннее года</h3>
+            <p>Венера вращается так медленно, что сутки на ней длятся дольше, чем год: 243 земных дня против 225.</p>
+          </article>
+          <article class="fact reveal">
+            <div class="fact__icon">🔭</div>
+            <h3 class="fact__title">Взгляд в прошлое</h3>
+            <p>Глядя на далёкие звёзды, мы видим их такими, какими они были тысячи и даже миллионы лет назад.</p>
+          </article>
+          <article class="fact reveal">
+            <div class="fact__icon">🌋</div>
+            <h3 class="fact__title">Гора Олимп</h3>
+            <p>На Марсе находится самый высокий известный вулкан Солнечной системы: около 22 км, почти в три раза выше Эвереста.</p>
+          </article>
+          <article class="fact reveal">
+            <div class="fact__icon">🤫</div>
+            <h3 class="fact__title">Полная тишина</h3>
+            <p>В космосе нет воздуха, по которому мог бы распространяться звук, поэтому там царит абсолютная тишина.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- История -->
+    <section class="section" id="history">
+      <div class="container">
+        <h2 class="section__title reveal">История освоения космоса</h2>
+        <p class="section__text reveal">Ключевые события, изменившие человечество</p>
+
+        <div class="timeline">
+          <div class="timeline__item reveal">
+            <div class="timeline__year">1957</div>
+            <div class="timeline__content">
+              <h3>Первый искусственный спутник</h3>
+              <p>4 октября СССР запустил «Спутник-1». Его сигнал «бип-бип» слышал весь мир, и так началась космическая эра.</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__year">1961</div>
+            <div class="timeline__content">
+              <h3>Юрий Гагарин: первый человек в космосе</h3>
+              <p>12 апреля корабль «Восток-1» совершил виток вокруг Земли за 108 минут. «Поехали!»</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__year">1963</div>
+            <div class="timeline__content">
+              <h3>Первая женщина в космосе</h3>
+              <p>Валентина Терешкова провела на орбите почти трое суток на корабле «Восток-6».</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__year">1965</div>
+            <div class="timeline__content">
+              <h3>Первый выход в открытый космос</h3>
+              <p>Алексей Леонов провёл за бортом корабля «Восход-2» около 12 минут.</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__year">1969</div>
+            <div class="timeline__content">
+              <h3>Человек на Луне</h3>
+              <p>Нил Армстронг и Базз Олдрин высадились на Луну в рамках миссии «Аполлон-11».</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__year">1990</div>
+            <div class="timeline__content">
+              <h3>Телескоп «Хаббл»</h3>
+              <p>Орбитальный телескоп подарил человечеству тысячи снимков далёких галактик и туманностей.</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__year">1998</div>
+            <div class="timeline__content">
+              <h3>Международная космическая станция</h3>
+              <p>Начало сборки МКС, крупнейшего международного проекта. Люди живут на станции постоянно с 2000 года.</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__year">2021</div>
+            <div class="timeline__content">
+              <h3>Телескоп «Джеймс Уэбб»</h3>
+              <p>Самый мощный космический телескоп в истории заглядывает в эпоху рождения первых галактик.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Викторина -->
+    <section class="section section--dark" id="quiz">
+      <div class="container">
+        <h2 class="section__title reveal">Космическая викторина</h2>
+        <p class="section__text reveal">Проверь свои знания о Вселенной</p>
+
+        <div class="quiz reveal" id="quizBox">
+          <div class="quiz__progress"><div class="quiz__progress-bar" id="quizProgress"></div></div>
+          <div class="quiz__counter" id="quizCounter"></div>
+          <h3 class="quiz__question" id="quizQuestion"></h3>
+          <div class="quiz__answers" id="quizAnswers"></div>
+          <button class="btn btn--primary quiz__next" id="quizNext" disabled>Далее</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#hero" class="logo"><span class="logo__icon"></span>КОСМОС</a>
+      <p class="footer__text">«Земля — колыбель человечества, но нельзя вечно жить в колыбели». К. Э. Циолковский</p>
+      <p class="footer__copy">© <span id="year"></span> Космос. Учебный проект.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно планеты -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="Закрыть">&times;</button>
+      <div class="modal__planet" id="modalPlanet"></div>
+      <h3 class="modal__title" id="modalTitle"></h3>
+      <p class="modal__text" id="modalText"></p>
+      <ul class="modal__stats" id="modalStats"></ul>
+    </div>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
