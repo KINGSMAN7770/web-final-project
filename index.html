@@ -1,238 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Космос — путешествие за пределы Земли</title>
-  <meta name="description" content="Сайт о космосе: Солнечная система, история освоения космоса, интересные факты и викторина.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Солнечная система в масштабе прокрутки</title>
+  <meta name="description" content="Солнечная система, где расстояние от Земли до Солнца равно 1000 пикселям. Прокрутите от Солнца до Нептуна и посмотрите, как далеко летит свет.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <div class="marker" aria-hidden="true"></div>
 
-  <!-- Шапка -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="#hero" class="logo">
-        <span class="logo__icon"></span>
-        КОСМОС
-      </a>
-      <nav class="nav" id="nav">
-        <a href="#system" class="nav__link">Солнечная система</a>
-        <a href="#facts" class="nav__link">Факты</a>
-        <a href="#history" class="nav__link">История</a>
-        <a href="#quiz" class="nav__link">Викторина</a>
-      </nav>
-      <button class="burger" id="burger" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <header class="intro" id="top">
+    <h1>Солнце здесь размером 9&nbsp;пикселей. До&nbsp;Нептуна&nbsp;— 30&nbsp;000.</h1>
+    <p class="intro__lede">
+      Это Солнечная система, в которой расстояние от Земли до Солнца равно 1000 пикселям экрана.
+      Расстояния настоящие. Солнце тоже показано в настоящем размере, а планеты увеличены
+      в <span data-magnification>150</span> раз: иначе Земля была бы меньше одного пикселя.
+    </p>
+    <p class="intro__hint">Прокручивайте вниз. Свет, вышедший от Солнца, когда вы открыли страницу, уже в пути.</p>
   </header>
 
-  <main>
-    <!-- Главный экран -->
-    <section class="hero" id="hero">
-      <div class="container hero__inner">
-        <p class="hero__subtitle reveal">Путешествие за пределы Земли</p>
-        <h1 class="hero__title reveal">Вселенная<br><span class="gradient-text">ждёт тебя</span></h1>
-        <p class="hero__text reveal">
-          Узнай о планетах Солнечной системы, великих космических миссиях
-          и удивительных фактах о Вселенной, в которой мы живём.
-        </p>
-        <div class="hero__buttons reveal">
-          <a href="#system" class="btn btn--primary">Начать путешествие</a>
-          <a href="#quiz" class="btn btn--ghost">Пройти викторину</a>
-        </div>
+  <nav class="jump" aria-label="Перейти к планете">
+    <ol>
+      <li><a href="#sun">Солнце</a></li>
+      <li><a href="#mercury">Меркурий</a></li>
+      <li><a href="#venus">Венера</a></li>
+      <li><a href="#earth">Земля</a></li>
+      <li><a href="#mars">Марс</a></li>
+      <li><a href="#jupiter">Юпитер</a></li>
+      <li><a href="#saturn">Сатурн</a></li>
+      <li><a href="#uranus">Уран</a></li>
+      <li><a href="#neptune">Нептун</a></li>
+    </ol>
+  </nav>
+
+  <main class="system" id="system">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="belt" aria-hidden="true"></div>
+    <div class="photon" aria-hidden="true"></div>
+
+    <article class="body" id="sun" style="--a: 0; --d: 0">
+      <div class="disc disc--sun" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Солнце</h2>
+        <p>Звезда, в которой 99,86% массы всей системы. Здесь она в настоящем размере, а планеты ниже — нет.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>1,39 млн км</dd></div>
+          <div><dt>Поверхность</dt><dd>≈ 5500 °C</dd></div>
+        </dl>
       </div>
-      <div class="hero__planet" aria-hidden="true">
-        <div class="hero__planet-ring"></div>
+    </article>
+
+    <article class="body" id="mercury" style="--a: 0.387; --d: 4879">
+      <div class="disc disc--mercury" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Меркурий</h2>
+        <p>Днём поверхность нагревается до +430 °C, ночью остывает до −180 °C: атмосферы, которая удержала бы тепло, почти нет.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>4 879 км</dd></div>
+          <div><dt>Год</dt><dd>88 суток</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>3 мин 13 с</dd></div>
+        </dl>
       </div>
-      <a href="#system" class="scroll-down" aria-label="Прокрутить вниз"><span></span></a>
-    </section>
+    </article>
 
-    <!-- Солнечная система -->
-    <section class="section" id="system">
-      <div class="container">
-        <h2 class="section__title reveal">Солнечная система</h2>
-        <p class="section__text reveal">Нажми на планету, чтобы узнать о ней больше</p>
-
-        <div class="orbits reveal" id="orbits">
-          <div class="sun" data-planet="sun" title="Солнце"></div>
-          <!-- орбиты создаются в JS -->
-        </div>
-
-        <div class="planets-grid" id="planetsGrid">
-          <!-- карточки создаются в JS -->
-        </div>
+    <article class="body" id="venus" style="--a: 0.723; --d: 12104">
+      <div class="disc disc--venus" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Венера</h2>
+        <p>Самая горячая планета, хотя дальше от Солнца, чем Меркурий: плотная атмосфера из углекислого газа держит на поверхности около +465 °C. Сутки здесь длиннее года.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>12 104 км</dd></div>
+          <div><dt>Год</dt><dd>225 суток</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>6 мин 01 с</dd></div>
+        </dl>
       </div>
-    </section>
+    </article>
 
-    <!-- Факты -->
-    <section class="section section--dark" id="facts">
-      <div class="container">
-        <h2 class="section__title reveal">Космос в цифрах</h2>
-        <p class="section__text reveal">Масштабы Вселенной сложно представить</p>
-
-        <div class="stats">
-          <div class="stat reveal">
-            <div class="stat__number" data-target="13800">0</div>
-            <div class="stat__label">млн лет — возраст Вселенной</div>
-          </div>
-          <div class="stat reveal">
-            <div class="stat__number" data-target="299792">0</div>
-            <div class="stat__label">км/с — скорость света</div>
-          </div>
-          <div class="stat reveal">
-            <div class="stat__number" data-target="200">0</div>
-            <div class="stat__label">млрд звёзд в Млечном Пути (минимум)</div>
-          </div>
-          <div class="stat reveal">
-            <div class="stat__number" data-target="8">0</div>
-            <div class="stat__label">минут летит свет от Солнца до Земли</div>
-          </div>
-        </div>
-
-        <div class="facts-grid">
-          <article class="fact reveal">
-            <div class="fact__icon">🌑</div>
-            <h3 class="fact__title">Следы навсегда</h3>
-            <p>На Луне нет ветра и воды, поэтому следы астронавтов «Аполлона» сохранятся там миллионы лет.</p>
-          </article>
-          <article class="fact reveal">
-            <div class="fact__icon">🪐</div>
-            <h3 class="fact__title">Сатурн бы поплыл</h3>
-            <p>Средняя плотность Сатурна меньше плотности воды. В гигантском океане он держался бы на поверхности.</p>
-          </article>
-          <article class="fact reveal">
-            <div class="fact__icon">☀️</div>
-            <h3 class="fact__title">День длиннее года</h3>
-            <p>Венера вращается так медленно, что сутки на ней длятся дольше, чем год: 243 земных дня против 225.</p>
-          </article>
-          <article class="fact reveal">
-            <div class="fact__icon">🔭</div>
-            <h3 class="fact__title">Взгляд в прошлое</h3>
-            <p>Глядя на далёкие звёзды, мы видим их такими, какими они были тысячи и даже миллионы лет назад.</p>
-          </article>
-          <article class="fact reveal">
-            <div class="fact__icon">🌋</div>
-            <h3 class="fact__title">Гора Олимп</h3>
-            <p>На Марсе находится самый высокий известный вулкан Солнечной системы: около 22 км, почти в три раза выше Эвереста.</p>
-          </article>
-          <article class="fact reveal">
-            <div class="fact__icon">🤫</div>
-            <h3 class="fact__title">Полная тишина</h3>
-            <p>В космосе нет воздуха, по которому мог бы распространяться звук, поэтому там царит абсолютная тишина.</p>
-          </article>
-        </div>
+    <article class="body" id="earth" style="--a: 1; --d: 12742">
+      <div class="disc disc--earth" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Земля</h2>
+        <p>Расстояние отсюда до Солнца и есть астрономическая единица: 149,6 млн км, а в этом масштабе ровно 1000 пикселей.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>12 742 км</dd></div>
+          <div><dt>Год</dt><dd>365,25 суток</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>8 мин 19 с</dd></div>
+        </dl>
       </div>
-    </section>
+    </article>
 
-    <!-- История -->
-    <section class="section" id="history">
-      <div class="container">
-        <h2 class="section__title reveal">История освоения космоса</h2>
-        <p class="section__text reveal">Ключевые события, изменившие человечество</p>
-
-        <div class="timeline">
-          <div class="timeline__item reveal">
-            <div class="timeline__year">1957</div>
-            <div class="timeline__content">
-              <h3>Первый искусственный спутник</h3>
-              <p>4 октября СССР запустил «Спутник-1». Его сигнал «бип-бип» слышал весь мир, и так началась космическая эра.</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__year">1961</div>
-            <div class="timeline__content">
-              <h3>Юрий Гагарин: первый человек в космосе</h3>
-              <p>12 апреля корабль «Восток-1» совершил виток вокруг Земли за 108 минут. «Поехали!»</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__year">1963</div>
-            <div class="timeline__content">
-              <h3>Первая женщина в космосе</h3>
-              <p>Валентина Терешкова провела на орбите почти трое суток на корабле «Восток-6».</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__year">1965</div>
-            <div class="timeline__content">
-              <h3>Первый выход в открытый космос</h3>
-              <p>Алексей Леонов провёл за бортом корабля «Восход-2» около 12 минут.</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__year">1969</div>
-            <div class="timeline__content">
-              <h3>Человек на Луне</h3>
-              <p>Нил Армстронг и Базз Олдрин высадились на Луну в рамках миссии «Аполлон-11».</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__year">1990</div>
-            <div class="timeline__content">
-              <h3>Телескоп «Хаббл»</h3>
-              <p>Орбитальный телескоп подарил человечеству тысячи снимков далёких галактик и туманностей.</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__year">1998</div>
-            <div class="timeline__content">
-              <h3>Международная космическая станция</h3>
-              <p>Начало сборки МКС, крупнейшего международного проекта. Люди живут на станции постоянно с 2000 года.</p>
-            </div>
-          </div>
-          <div class="timeline__item reveal">
-            <div class="timeline__year">2021</div>
-            <div class="timeline__content">
-              <h3>Телескоп «Джеймс Уэбб»</h3>
-              <p>Самый мощный космический телескоп в истории заглядывает в эпоху рождения первых галактик.</p>
-            </div>
-          </div>
-        </div>
+    <article class="body" id="mars" style="--a: 1.524; --d: 6779">
+      <div class="disc disc--mars" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Марс</h2>
+        <p>Гора Олимп поднимается почти на 22 км, в два с половиной раза выше Эвереста.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>6 779 км</dd></div>
+          <div><dt>Год</dt><dd>687 суток</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>12 мин 41 с</dd></div>
+        </dl>
       </div>
-    </section>
+    </article>
 
-    <!-- Викторина -->
-    <section class="section section--dark" id="quiz">
-      <div class="container">
-        <h2 class="section__title reveal">Космическая викторина</h2>
-        <p class="section__text reveal">Проверь свои знания о Вселенной</p>
+    <p class="void" style="--a: 2.6">
+      Пояс астероидов. Точек здесь нарисовано гуще, чем есть на самом деле: соседние астероиды
+      разделены в среднем примерно миллионом километров.
+    </p>
 
-        <div class="quiz reveal" id="quizBox">
-          <div class="quiz__progress"><div class="quiz__progress-bar" id="quizProgress"></div></div>
-          <div class="quiz__counter" id="quizCounter"></div>
-          <h3 class="quiz__question" id="quizQuestion"></h3>
-          <div class="quiz__answers" id="quizAnswers"></div>
-          <button class="btn btn--primary quiz__next" id="quizNext" disabled>Далее</button>
-        </div>
+    <p class="void" style="--a: 4">
+      Отсюда Солнце светит в 16 раз слабее, чем на Земле. До Юпитера ещё больше тысячи пикселей.
+    </p>
+
+    <article class="body" id="jupiter" style="--a: 5.203; --d: 139820">
+      <div class="disc disc--jupiter" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Юпитер</h2>
+        <p>В два с половиной раза тяжелее всех остальных планет, вместе взятых. Большое красное пятно — шторм шире Земли — наблюдают больше 150 лет.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>139 820 км</dd></div>
+          <div><dt>Год</dt><dd>11,9 земного</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>43 мин 16 с</dd></div>
+        </dl>
       </div>
-    </section>
+    </article>
+
+    <p class="void" style="--a: 7.4">
+      Между Юпитером и Сатурном 650 миллионов километров. Зонд «Кассини» добирался от Земли до Сатурна почти семь лет.
+    </p>
+
+    <article class="body" id="saturn" style="--a: 9.537; --d: 116460">
+      <div class="disc disc--saturn" aria-hidden="true">
+        <span class="ring ring--back"></span>
+        <span class="globe"></span>
+        <span class="ring ring--front"></span>
+      </div>
+      <div class="body__text">
+        <h2>Сатурн</h2>
+        <p>Средняя плотность меньше, чем у воды. Кольца раскинулись на сотни тысяч километров, а толщина основных обычно не больше нескольких десятков метров.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>116 460 км</dd></div>
+          <div><dt>Год</dt><dd>29,4 земного</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>1 ч 19 мин</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <p class="void" style="--a: 14">
+      Дальше Сатурна глазом почти ничего не разглядеть. Уран на пределе видимости, и планетой его
+      признали только в 1781 году, когда Уильям Гершель увидел его в телескоп.
+    </p>
+
+    <article class="body" id="uranus" style="--a: 19.19; --d: 50724">
+      <div class="disc disc--uranus" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Уран</h2>
+        <p>Лежит на боку: ось наклонена на 98°. Поэтому на полюсах 42 года длится день и 42 года — ночь.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>50 724 км</dd></div>
+          <div><dt>Год</dt><dd>84 земных</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>2 ч 40 мин</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <p class="void" style="--a: 24">
+      Вы прокрутили около 24 000 пикселей. Свету на этот путь нужно 3 часа 20 минут.
+    </p>
+
+    <p class="void" style="--a: 27">
+      «Вояджер-2» — единственный аппарат, побывавший у Урана и Нептуна. Мимо Нептуна он пролетел
+      в 1989 году, через 12 лет после старта.
+    </p>
+
+    <article class="body" id="neptune" style="--a: 30.07; --d: 49244">
+      <div class="disc disc--neptune" aria-hidden="true"></div>
+      <div class="body__text">
+        <h2>Нептун</h2>
+        <p>Его сначала вычислили, а потом увидели. В 1846 году Урбен Леверье рассчитал, где искать планету, и Иоганн Галле нашёл её в первую же ночь поисков.</p>
+        <dl class="stats">
+          <div><dt>Диаметр</dt><dd>49 244 км</dd></div>
+          <div><dt>Год</dt><dd>165 земных</dd></div>
+          <div><dt>Свет от Солнца</dt><dd>4 ч 10 мин</dd></div>
+        </dl>
+      </div>
+    </article>
   </main>
 
-  <!-- Подвал -->
+  <section class="beyond" aria-labelledby="beyond-title">
+    <h2 id="beyond-title">Дальше расстояния перестают помещаться на экран</h2>
+    <p>
+      Пояс Койпера тянется примерно до 50 а.е., это ещё 20 000 пикселей. «Вояджер-1», самый далёкий
+      из аппаратов, к концу 2026 года ушёл примерно на 173 а.е. В этом масштабе он
+      в <span data-px-distance="173" data-case="prep">46 метрах</span> прокрутки ниже.
+    </p>
+    <p>
+      Ближайшая звезда, Проксима Центавра, — в 268 000 а.е. Чтобы докрутить до неё, понадобилась бы
+      страница длиной <span data-px-distance="268000" data-case="nom">71 километр</span>.
+    </p>
+    <a class="back" href="#top">Вернуться к Солнцу</a>
+  </section>
+
   <footer class="footer">
-    <div class="container footer__inner">
-      <a href="#hero" class="logo"><span class="logo__icon"></span>КОСМОС</a>
-      <p class="footer__text">«Земля — колыбель человечества, но нельзя вечно жить в колыбели». К. Э. Циолковский</p>
-      <p class="footer__copy">© <span id="year"></span> Космос. Учебный проект.</p>
-    </div>
+    <p>Данные о планетах: NASA Planetary Fact Sheet. Расстояния — средние, по большой полуоси орбиты.</p>
   </footer>
 
-  <!-- Модальное окно планеты -->
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal__overlay" data-close></div>
-    <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal__close" data-close aria-label="Закрыть">&times;</button>
-      <div class="modal__planet" id="modalPlanet"></div>
-      <h3 class="modal__title" id="modalTitle"></h3>
-      <p class="modal__text" id="modalText"></p>
-      <ul class="modal__stats" id="modalStats"></ul>
+  <aside class="hud" aria-label="Где вы сейчас">
+    <dl class="hud__grid">
+      <div><dt>До Солнца</dt><dd><span data-hud="au">0 а.е.</span><small data-hud="km"></small></dd></div>
+      <div><dt>Путь света</dt><dd data-hud="light">—</dd></div>
+      <div><dt>Солнечный свет</dt><dd data-hud="sunlight">—</dd></div>
+    </dl>
+    <div class="hud__photon">
+      <p>Луч от Солнца прошёл <span data-hud="photon">0 а.е.</span></p>
+      <button type="button" class="hud__chase" data-chase>Догнать луч</button>
     </div>
-  </div>
-
-  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  </aside>
 
   <script src="js/main.js"></script>
 </body>
