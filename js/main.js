@@ -30,6 +30,14 @@ const bodies = navLinks.map((link) => {
 const pageOpenedAt = performance.now();
 let systemTop = 0;
 
+// Пауза луча: копим время, пока луч стоял, и вычитаем его.
+let pausedAt = null;
+let pausedTotal = 0;
+
+const narrowLayout = window.matchMedia("(max-width: 900px)");
+const hudEl = document.querySelector(".hud");
+const navEl = document.querySelector(".jump");
+
 // ---------- Шкала и пояс астероидов ----------
 
 function buildRuler() {
@@ -131,6 +139,17 @@ function formatAu(au) {
 
 function measure() {
   systemTop = system.getBoundingClientRect().top + window.scrollY;
+
+  // На узких экранах навигация и панель — полосы во всю ширину. Их высота идёт
+  // в scroll-padding, чтобы элемент в фокусе и цель ссылки не уходили под них.
+  const root = document.documentElement.style;
+  if (narrowLayout.matches) {
+    root.setProperty("--pad-top", `${navEl.offsetHeight}px`);
+    root.setProperty("--pad-bottom", `${hudEl.offsetHeight}px`);
+  } else {
+    root.setProperty("--pad-top", "0px");
+    root.setProperty("--pad-bottom", "0px");
+  }
 }
 
 function currentAu() {
@@ -192,8 +211,22 @@ function onScroll() {
 // ---------- Луч света ----------
 
 function photonAu() {
-  const seconds = (performance.now() - pageOpenedAt) / 1000;
+  const now = pausedAt ?? performance.now();
+  const seconds = (now - pageOpenedAt - pausedTotal) / 1000;
   return seconds / LIGHT_SECONDS_PER_AU;
+}
+
+function togglePhoton(event) {
+  const button = event.currentTarget;
+  if (pausedAt === null) {
+    pausedAt = performance.now();
+    button.textContent = "Продолжить";
+  } else {
+    pausedTotal += performance.now() - pausedAt;
+    pausedAt = null;
+    button.textContent = "Остановить луч";
+  }
+  updatePhoton();
 }
 
 function updatePhoton() {
@@ -253,3 +286,4 @@ window.addEventListener("resize", () => {
 });
 
 document.querySelector("[data-chase]").addEventListener("click", chasePhoton);
+document.querySelector("[data-pause]").addEventListener("click", togglePhoton);

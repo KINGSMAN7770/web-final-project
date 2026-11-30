@@ -9,6 +9,9 @@
   --km: 1;                 /* пикселей на 1000 км для дисков планет */
   --rx: 9rem;              /* горизонталь шкалы */
   --col: calc(var(--rx) + 6rem); /* левый край текстовой колонки */
+  --gutter-right: 1.5rem;  /* правый отступ текста; шире там, где панель может его перекрыть */
+  --pad-top: 0px;          /* высота фиксированных полос, задаётся из main.js */
+  --pad-bottom: 0px;
 
   --paper: #ede6d8;
   --dim: rgba(237, 230, 216, 0.64);
@@ -31,6 +34,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* фокус и переходы по ссылкам не уходят под фиксированные полосы на мобильном */
+  scroll-padding-top: var(--pad-top);
+  scroll-padding-bottom: var(--pad-bottom);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,6 +78,32 @@ a:hover {
   border-radius: 2px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  background: var(--paper);
+  color: #000;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:hover {
+  color: #000;
+}
+
+.system:focus {
+  outline: none; /* фокус ставится программно по ссылке пропуска, контейнер не интерактивный */
+}
+
 /* ---------- Звёзды ---------- */
 
 .stars {
@@ -88,7 +120,7 @@ a:hover {
 
 .intro {
   min-height: 72vh;
-  padding: 18vh 1.5rem 4rem var(--col);
+  padding: 18vh var(--gutter-right) 4rem var(--col);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -202,7 +234,10 @@ a:hover {
   left: 0;
   right: 0;
   top: calc(var(--au) * var(--a));
-  scroll-margin-top: 50vh; /* переход по ссылке ставит планету на отметку в центре экрана */
+  /* переход по ссылке ставит планету на отметку в центре экрана;
+     scroll-padding-top уже добавляет --pad-top, поэтому вычитаем его */
+  scroll-margin-top: calc(50vh - var(--pad-top));
+  scroll-margin-top: calc(50dvh - var(--pad-top));
 }
 
 .disc {
@@ -220,7 +255,7 @@ a:hover {
   position: relative;
   top: -1.35rem;
   margin-left: var(--col);
-  margin-right: 1.5rem;
+  margin-right: var(--gutter-right);
   max-width: 34rem;
 }
 
@@ -260,7 +295,7 @@ a:hover {
   position: absolute;
   top: calc(var(--au) * var(--a));
   left: var(--col);
-  right: 1.5rem;
+  right: var(--gutter-right);
   max-width: 28rem;
   color: var(--dim);
   font-style: italic;
@@ -349,7 +384,7 @@ a:hover {
 /* ---------- За Нептуном ---------- */
 
 .beyond {
-  padding: 20vh 1.5rem 6rem var(--col);
+  padding: 20vh var(--gutter-right) 6rem var(--col);
   max-width: calc(var(--col) + 36rem);
 }
 
@@ -375,7 +410,7 @@ a:hover {
 }
 
 .footer {
-  padding: 2rem 1.5rem 9rem var(--col);
+  padding: 2rem var(--gutter-right) 9rem var(--col);
   font-family: var(--sans);
   font-size: 0.8125rem;
   color: var(--dim);
@@ -421,7 +456,9 @@ a:hover {
 
 .marker {
   position: fixed;
+  /* dvh — текущая высота окна, как window.innerHeight в main.js */
   top: 50vh;
+  top: 50dvh;
   left: var(--rx);
   width: 22px;
   height: 2px;
@@ -482,8 +519,14 @@ a:hover {
   color: var(--photon);
 }
 
-.hud__chase {
+.hud__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 0.5rem;
+}
+
+.hud__chase {
   padding: 0.35rem 0.75rem;
   border: 1px solid currentColor;
   border-radius: 4px;
@@ -495,6 +538,14 @@ a:hover {
 
 .hud__chase:hover {
   background: rgba(168, 233, 255, 0.12);
+}
+
+/* ---------- Средние экраны: панель справа не должна закрывать текст ---------- */
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  :root {
+    --gutter-right: calc(17rem + 1.5rem + 1.5rem); /* ширина панели + её отступ + зазор */
+  }
 }
 
 /* ---------- Узкие экраны ---------- */
@@ -590,15 +641,15 @@ a:hover {
 
   .hud__photon {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.4rem 0.75rem;
     margin-top: 0.5rem;
     padding-top: 0.5rem;
   }
 
-  .hud__chase {
+  .hud__actions {
     margin-top: 0;
-    flex-shrink: 0;
   }
 }
